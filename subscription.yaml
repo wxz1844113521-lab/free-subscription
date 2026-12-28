@@ -37,15 +37,9 @@ proxies:
 - cipher: aes-256-gcm
   password: '123456'
   port: 5555
-  server: 8.216.16.102
-  type: ss
-  name: 🇯🇵 JP-01 ss
-- cipher: aes-256-gcm
-  password: '123456'
-  port: 5555
   server: 8.216.15.30
   type: ss
-  name: 🇯🇵 JP-02 ss
+  name: 🇯🇵 JP-01 ss
 - type: ss
   server: 158.247.216.148
   port: 50066
@@ -61,26 +55,7 @@ proxies:
     headers:
       host: 140.245.91.236:52923
     path: /
-  name: 🇯🇵 JP-03 vless
-- cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 151.247.44.9
-  type: ss
-  name: 🇭🇰 HK-02 ss
-- cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 158.173.142.9
-  type: ss
-  name: 🇸🇬 SG-01 ss
-- cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 91.124.168.9
-  type: ss
-  udp: true
-  name: 🇸🇬 SG-02 ss
+  name: 🇯🇵 JP-02 vless
 - client-fingerprint: chrome
   flow: xtls-rprx-vision
   network: tcp
@@ -94,7 +69,7 @@ proxies:
   type: vless
   uuid: 01031a63-071e-4f08-be37-1cfd2ff60f4c
   x-toolall-mihomo: true
-  name: 🇯🇵 JP-04 vless
+  name: 🇯🇵 JP-03 vless
 - client-fingerprint: chrome
   network: ws
   port: 48826
@@ -108,7 +83,25 @@ proxies:
     headers:
       Host: 202.85.53.7
     path: /?ed=2560
-  name: 🇭🇰 HK-03 vless
+  name: 🇭🇰 HK-02 vless
+- cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 151.247.44.9
+  type: ss
+  name: 🇭🇰 HK-03 ss
+- cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 158.173.142.9
+  type: ss
+  name: 🇸🇬 SG-01 ss
+- cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 91.124.168.9
+  type: ss
+  name: 🇸🇬 SG-02 ss
 - password: exaxgqkKkd0TAMrCxeonWg==
   port: 443
   server: jpgmo102-cdn-route.couldflare-cdn.com
@@ -116,13 +109,14 @@ proxies:
   tls: true
   type: http
   username: mrwdfNTD8M79LCukCieldrqZWqs=
+  name: 🇯🇵 JP-04 http
+- port: 443
+  server: fan.571589.xyz
+  skip-cert-verify: true
+  sni: fan.571589.xyz
+  tls: true
+  type: http
   name: 🇯🇵 JP-05 http
-- cipher: chacha20-ietf-poly1305
-  password: '12242'
-  port: 10099
-  server: 115.161.136.145
-  type: ss
-  name: 🇰🇷 KR-02 ss
 - client-fingerprint: chrome
   flow: xtls-rprx-vision
   network: tcp
@@ -140,16 +134,19 @@ proxies:
 - port: 1080
   server: 183.106.215.208
   type: socks5
-  name: 🇰🇷 KR-03 socks5
-- type: vless
-  server: specialforces.asia
-  port: 443
-  uuid: ced310d4-b55a-484a-a048-7d5151347c55
-  encryption: none
-  tls: true
-  servername: m.zoom.us
+  name: 🇰🇷 KR-02 socks5
+- password: EGJDy5Kg
+  port: 42000
+  server: 103.248.150.66
+  type: socks5
+  username: paZFN3JA
+  name: 🇯🇵 JP-06 socks5
+- port: 443
+  server: 18.182.134.122
   skip-cert-verify: true
-  name: 🇸🇬 SG-03 vless
+  tls: true
+  type: http
+  name: 🇯🇵 JP-07 http
 - network: ws
   port: 443
   server: 213.35.126.38
@@ -160,13 +157,17 @@ proxies:
     headers:
       Host: 213.35.126.38
     path: /
-  name: 🇸🇬 SG-04 vless
-- port: 443
-  server: 18.182.134.122
+  name: 🇸🇬 SG-03 vless
+- password: ''
+  port: 9443
+  server: 149.88.99.209
   skip-cert-verify: true
   tls: true
   type: http
-  name: 🇯🇵 JP-06 http
+  udp: true
+  username: ''
+  x-toolall-mihomo: true
+  name: 🇸🇬 SG-04 http
 - port: 443
   server: 185.250.38.135
   skip-cert-verify: true
@@ -175,95 +176,132 @@ proxies:
   udp: true
   x-toolall-mihomo: true
   name: 🇸🇬 SG-05 http
-- password: c0a34a
-  port: 62000
-  server: 66.80.2.252
-  type: socks5
-  username: usereb7d
-  name: 🇸🇬 SG-06 socks5
-- port: 443
-  server: 154.26.138.233
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  name: 🇸🇬 SG-07 http
-- port: 443
-  server: 154.26.139.14
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  name: 🇸🇬 SG-08 http
-- port: 443
-  server: 154.26.138.229
-  skip-cert-verify: true
-  tls: true
-  type: http
-  name: 🇸🇬 SG-09 http
-- port: 443
-  server: 194.233.73.140
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  name: 🇸🇬 SG-10 http
 - password: exaxgqkKkd0TAMrCxeonWg==
   port: 443
   server: jpgmo101-cdn-route.couldflare-cdn.com
   tls: true
   type: http
   username: mrwdfNTD8M79LCukCieldrqZWqs=
-  name: 🇯🇵 JP-07 http
+  name: 🇯🇵 JP-08 http
+- type: http
+  server: 194.233.73.140
+  port: 443
+  tls: true
+  sni: 194.233.73.140
+  skip-cert-verify: true
+  name: 🇸🇬 SG-06 http
+- cipher: aes-256-gcm
+  password: '123456'
+  port: 5555
+  server: 8.216.14.94
+  type: ss
+  name: 🇯🇵 JP-09 ss
+- server: 154.26.138.216
+  port: 443
+  type: http
+  tls: true
+  skip-cert-verify: true
+  name: 🇸🇬 SG-07 http
+- port: 443
+  server: 154.26.138.241
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 🇸🇬 SG-08 http
+- port: 443
+  server: 154.26.139.23
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  x-toolall-mihomo: true
+  name: 🇸🇬 SG-09 http
+- port: 443
+  server: 154.26.138.229
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  x-toolall-mihomo: true
+  name: 🇸🇬 SG-10 http
+- port: 443
+  server: 154.26.138.233
+  skip-cert-verify: true
+  sni: 154.26.138.233
+  tls: true
+  type: http
+  name: 🇸🇬 SG-11 http
+- port: 443
+  server: 154.26.139.7
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 🇸🇬 SG-12 http
+- port: 443
+  server: 154.26.138.240
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 🇸🇬 SG-13 http
 - cipher: aes-256-gcm
   password: '123456'
   port: 5555
   server: 47.74.18.249
   type: ss
-  name: 🇯🇵 JP-08 ss
-- alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  port: 17490
-  server: onhit.shalanax.com
-  servername: www.microsoft.com
-  skip-cert-verify: true
+  name: 🇯🇵 JP-10 ss
+- password: c0a34a
+  port: 62000
+  server: 66.80.2.252
+  type: socks5
+  username: usereb7d
+  name: 🇸🇬 SG-14 socks5
+- type: vless
+  server: specialforces.asia
+  port: 443
+  uuid: ced310d4-b55a-484a-a048-7d5151347c55
+  encryption: none
   tls: true
-  type: vless
-  uuid: 51d16b84-aa13-4150-9763-b2f517b4d776
-  x-toolall-mihomo: true
-  name: 🇸🇬 SG-11 vless
+  servername: m.zoom.us
+  skip-cert-verify: true
+  name: 🇸🇬 SG-15 vless
 proxy-groups:
 - name: 自动优选
   type: url-test
   proxies:
   - 🇭🇰 HK-01 vmess
   - 🇯🇵 JP-01 ss
-  - 🇯🇵 JP-02 ss
   - 🇰🇷 KR-01 ss
+  - 🇯🇵 JP-02 vless
   - 🇯🇵 JP-03 vless
-  - 🇭🇰 HK-02 ss
+  - 🇭🇰 HK-02 vless
+  - 🇭🇰 HK-03 ss
   - 🇸🇬 SG-01 ss
   - 🇸🇬 SG-02 ss
-  - 🇯🇵 JP-04 vless
-  - 🇭🇰 HK-03 vless
+  - 🇯🇵 JP-04 http
   - 🇯🇵 JP-05 http
-  - 🇰🇷 KR-02 ss
   - 🇭🇰 HK-04 vless
-  - 🇰🇷 KR-03 socks5
+  - 🇰🇷 KR-02 socks5
+  - 🇯🇵 JP-06 socks5
+  - 🇯🇵 JP-07 http
   - 🇸🇬 SG-03 vless
-  - 🇸🇬 SG-04 vless
-  - 🇯🇵 JP-06 http
+  - 🇸🇬 SG-04 http
   - 🇸🇬 SG-05 http
-  - 🇸🇬 SG-06 socks5
+  - 🇯🇵 JP-08 http
+  - 🇸🇬 SG-06 http
+  - 🇯🇵 JP-09 ss
   - 🇸🇬 SG-07 http
   - 🇸🇬 SG-08 http
   - 🇸🇬 SG-09 http
   - 🇸🇬 SG-10 http
-  - 🇯🇵 JP-07 http
-  - 🇯🇵 JP-08 ss
-  - 🇸🇬 SG-11 vless
+  - 🇸🇬 SG-11 http
+  - 🇸🇬 SG-12 http
+  - 🇸🇬 SG-13 http
+  - 🇯🇵 JP-10 ss
+  - 🇸🇬 SG-14 socks5
+  - 🇸🇬 SG-15 vless
   url: https://cp.cloudflare.com/generate_204
   interval: 300
   tolerance: 50
@@ -272,13 +310,15 @@ proxy-groups:
   type: url-test
   proxies:
   - 🇯🇵 JP-01 ss
-  - 🇯🇵 JP-02 ss
+  - 🇯🇵 JP-02 vless
   - 🇯🇵 JP-03 vless
-  - 🇯🇵 JP-04 vless
+  - 🇯🇵 JP-04 http
   - 🇯🇵 JP-05 http
-  - 🇯🇵 JP-06 http
+  - 🇯🇵 JP-06 socks5
   - 🇯🇵 JP-07 http
-  - 🇯🇵 JP-08 ss
+  - 🇯🇵 JP-08 http
+  - 🇯🇵 JP-09 ss
+  - 🇯🇵 JP-10 ss
   url: https://cp.cloudflare.com/generate_204
   interval: 300
   tolerance: 50

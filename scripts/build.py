@@ -242,7 +242,7 @@ def purity_test(ok):
         proc.terminate()
         try: os.remove(os.path.join(ROOT, "test-config.yaml"))
         except OSError: pass
-    # diversity caps: one node per exit IP, max 3 per exit /24, max 4 per org,
+    # diversity caps: one node per exit IP, max 5 per exit /24, max 8 per org,
     # fastest first; a wall of same-provider nodes adds no resilience
     by_exit, per_24, per_org, deduped = {}, {}, {}, []
     for c in sorted(results, key=lambda x: x["score"]):
@@ -251,9 +251,9 @@ def purity_test(ok):
             continue
         net24 = ".".join(ip.split(".")[:3]) if ip and is_ip(ip) else None
         org = (c.get("org") or c.get("isp") or "").strip().lower()
-        if net24 and per_24.get(net24, 0) >= 3:
+        if net24 and per_24.get(net24, 0) >= 5:
             continue
-        if org and per_org.get(org, 0) >= 4:
+        if org and per_org.get(org, 0) >= 8:
             continue
         if ip: by_exit[ip] = c
         if net24: per_24[net24] = per_24.get(net24, 0) + 1

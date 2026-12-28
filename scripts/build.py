@@ -165,7 +165,7 @@ def delay_test(candidates):
         return {**c, "delay": delay_once(c["test_name"])}
     with concurrent.futures.ThreadPoolExecutor(48) as ex:
         results = list(ex.map(one, candidates))
-    ok = sorted([r for r in results if r["delay"]], key=lambda x: x["delay"])[:90]
+    ok = sorted([r for r in results if r["delay"]], key=lambda x: x["delay"])[:140]
     # second round on the fastest, keep the better (less noisy) score
     def two(c):
         d2 = delay_once(c["test_name"])
@@ -242,13 +242,22 @@ def purity_test(ok):
         proc.terminate()
         try: os.remove(os.path.join(ROOT, "test-config.yaml"))
         except OSError: pass
-    # one node per exit IP: keep the fastest, duplicates add no purity/diversity
-    by_exit, deduped = {}, []
+    # diversity caps: one node per exit IP, max 3 per exit /24, max 4 per org,
+    # fastest first; a wall of same-provider nodes adds no resilience
+    by_exit, per_24, per_org, deduped = {}, {}, {}, []
     for c in sorted(results, key=lambda x: x["score"]):
         ip = c.get("exit_ip")
         if ip and ip in by_exit:
             continue
+        net24 = ".".join(ip.split(".")[:3]) if ip and is_ip(ip) else None
+        org = (c.get("org") or c.get("isp") or "").strip().lower()
+        if net24 and per_24.get(net24, 0) >= 3:
+            continue
+        if org and per_org.get(org, 0) >= 4:
+            continue
         if ip: by_exit[ip] = c
+        if net24: per_24[net24] = per_24.get(net24, 0) + 1
+        if org: per_org[org] = per_org.get(org, 0) + 1
         deduped.append(c)
     kept = [c for c in deduped if c["purity"] is not None and c["purity"] >= 50]
     unverified = [c for c in deduped if c["purity"] is None]

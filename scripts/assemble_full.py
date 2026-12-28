@@ -62,7 +62,7 @@ def main():
                    "proxies": ["WARP-JP", "WARP-1", "WARP-2", "WARP-3"],
                    "url": "https://cp.cloudflare.com/generate_204", "interval": 300, "lazy": True})
     groups.append({"name": "节点选择", "type": "select",
-                   "proxies": ["自动优选", "WARP优选", "日本节点", "DIRECT"]})
+                   "proxies": ["⭐高纯净优选", "自动优选", "WARP优选", "日本节点", "DIRECT"]})
     cfg["proxy-groups"] = groups
     cfg["rules"] = ["GEOIP,CN,DIRECT", "MATCH,节点选择"]
     with open(out_path, "w") as f:

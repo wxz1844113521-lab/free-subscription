@@ -287,13 +287,18 @@ def pick_final(ok, target=40):
     return sorted(picked, key=lambda x: x["score"])
 
 def assemble_public(picked):
-    counters, proxies, names, jp_names = {}, [], [], []
+    counters, proxies, names, jp_names, high_names = {}, [], [], [], []
     for c in picked:
         counters[c["region"]] = counters.get(c["region"], 0) + 1
-        name = f"{FLAGS[c['region']]} {c['region']}-{counters[c['region']]:02d} {c['proxy']['type']}"
+        purity = c.get("purity")
+        tag = f"纯净{purity}" if purity is not None else "纯净未测"
+        star = "⭐" if (purity or 0) >= 85 else ""
+        name = f"{star}{FLAGS[c['region']]} {c['region']}-{counters[c['region']]:02d} {tag} {c['proxy']['type']}"
         p = dict(c["proxy"]); p["name"] = name; proxies.append(p); names.append(name)
         if c["region"] == "JP":
             jp_names.append(name)
+        if (purity or 0) >= 85:
+            high_names.append(name)
         c["final_name"] = name
     cfg = {
         "mixed-port": 7890, "allow-lan": False, "mode": "rule", "log-level": "info", "ipv6": False,
@@ -307,11 +312,14 @@ def assemble_public(picked):
                 "fallback": ["https://dns.google/dns-query", "https://cloudflare-dns.com/dns-query"]},
         "proxies": proxies,
         "proxy-groups": [
+            {"name": "⭐高纯净优选", "type": "url-test", "proxies": high_names or names,
+             "url": TEST_URL, "interval": 300, "tolerance": 50, "lazy": True},
             {"name": "自动优选", "type": "url-test", "proxies": names,
              "url": TEST_URL, "interval": 300, "tolerance": 50, "lazy": True},
             {"name": "日本节点", "type": "url-test", "proxies": jp_names or names,
              "url": TEST_URL, "interval": 300, "tolerance": 50, "lazy": True},
-            {"name": "节点选择", "type": "select", "proxies": ["自动优选", "日本节点", "DIRECT"]},
+            {"name": "节点选择", "type": "select",
+             "proxies": ["⭐高纯净优选", "自动优选", "日本节点", "DIRECT"]},
         ],
         "rules": ["GEOIP,CN,DIRECT", "MATCH,节点选择"],
     }

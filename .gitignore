@@ -1,0 +1,10 @@
+private/
+wgcf-account.toml
+wgcf-profile.conf
+subscription-full.yaml
+*-full.yaml
+mihomo
+mihomo.gz
+test-config.yaml
+warp-test-config.yaml
+__pycache__/

@@ -175,6 +175,92 @@ def delay_test(candidates):
         ok = list(ex.map(two, ok))
     return [r for r in ok if r["score"]]
 
+def start_mihomo_listeners(candidates):
+    """Restart mihomo with one mixed listener per candidate so HTTP requests
+    can be routed through a specific node for exit-IP purity checks."""
+    proxies, listeners = [], []
+    for i, c in enumerate(candidates):
+        p = dict(c["proxy"]); srv = str(p["server"])
+        if not is_ip(srv) and c.get("server_ip"):
+            if p.get("tls") and not p.get("sni") and not p.get("servername"):
+                p["servername" if p["type"] in ("vless", "vmess") else "sni"] = srv
+            p["server"] = c["server_ip"]
+        p["name"] = c["test_name"]; proxies.append(p)
+        c["listen_port"] = 21000 + i
+        listeners.append({"name": f"in-{i}", "type": "mixed",
+                          "port": c["listen_port"], "proxy": c["test_name"]})
+    cfg = {"mixed-port": 17891, "allow-lan": False, "mode": "rule", "log-level": "warning",
+           "external-controller": "127.0.0.1:19090", "proxies": proxies,
+           "listeners": listeners, "rules": ["MATCH,DIRECT"]}
+    path = os.path.join(ROOT, "test-config.yaml")
+    with open(path, "w") as f:
+        yaml.safe_dump(cfg, f, allow_unicode=True, sort_keys=False)
+    binary = os.environ.get("MIHOMO_BIN", os.path.join(ROOT, "mihomo"))
+    proc = subprocess.Popen([binary, "-d", ROOT, "-f", path],
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    s = requests.Session(); s.trust_env = False
+    for _ in range(60):
+        try:
+            if s.get(CONTROLLER + "/version", timeout=2).ok:
+                return proc
+        except Exception:
+            time.sleep(0.5)
+    proc.terminate(); raise RuntimeError("mihomo listeners did not start")
+
+def purity_one(c):
+    """Exit-IP purity via ip-api through the node itself.
+    Score: 100 base; datacenter/hosting -35, known proxy -25,
+    exit country != claimed region -40, mobile +10 (cap 100).
+    Query failure -> score None (unverified, deprioritised)."""
+    url = ("http://ip-api.com/json/?fields=status,countryCode,isp,org,as,"
+           "proxy,hosting,mobile,query")
+    proxy = f"http://127.0.0.1:{c['listen_port']}"
+    try:
+        r = requests.get(url, proxies={"http": proxy, "https": proxy}, timeout=15)
+        d = r.json()
+        if d.get("status") != "success":
+            raise ValueError(str(d)[:120])
+    except Exception as e:
+        return {**c, "purity": None, "exit_ip": None, "purity_error": str(e)[:120]}
+    score = 100
+    if d.get("hosting"): score -= 35
+    if d.get("proxy"): score -= 25
+    if d.get("countryCode") != c["region"]: score -= 40
+    if d.get("mobile"): score = min(100, score + 10)
+    return {**c, "purity": score, "exit_ip": d.get("query"),
+            "exit_country": d.get("countryCode"), "isp": d.get("isp"),
+            "org": d.get("org"), "as": d.get("as"),
+            "hosting": bool(d.get("hosting")), "is_proxy": bool(d.get("proxy")),
+            "mobile": bool(d.get("mobile"))}
+
+def purity_test(ok):
+    proc = start_mihomo_listeners(ok)
+    try:
+        with concurrent.futures.ThreadPoolExecutor(16) as ex:
+            results = list(ex.map(purity_one, ok))
+    finally:
+        proc.terminate()
+        try: os.remove(os.path.join(ROOT, "test-config.yaml"))
+        except OSError: pass
+    # one node per exit IP: keep the fastest, duplicates add no purity/diversity
+    by_exit, deduped = {}, []
+    for c in sorted(results, key=lambda x: x["score"]):
+        ip = c.get("exit_ip")
+        if ip and ip in by_exit:
+            continue
+        if ip: by_exit[ip] = c
+        deduped.append(c)
+    kept = [c for c in deduped if c["purity"] is not None and c["purity"] >= 50]
+    unverified = [c for c in deduped if c["purity"] is None]
+    dropped = [c for c in deduped if c["purity"] is not None and c["purity"] < 50]
+    stats = {"checked": len(results), "kept": len(kept),
+             "dropped_low_purity": len(dropped), "unverified": len(unverified),
+             "duplicate_exit_dropped": len(results) - len(deduped),
+             "threshold": 50}
+    print(f"purity {stats}")
+    # unverified only as backfill if too few verified-clean nodes
+    return (kept if len(kept) >= 20 else kept + unverified), stats
+
 def pick_final(ok, target=40):
     by_region = {r: sorted([c for c in ok if c["region"] == r], key=lambda x: x["score"]) for r in REGIONS}
     picked, used = [], set()
@@ -235,15 +321,22 @@ def main():
         proc.terminate()
         try: os.remove(os.path.join(ROOT, "test-config.yaml"))
         except OSError: pass
+    ok, purity_stats = purity_test(ok) if ok else (ok, {})
     picked = pick_final(ok, 40)
     print(f"delay-ok={len(ok)} picked={len(picked)}")
     report = {
         "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "test_url": TEST_URL, "sources": stats, "asia_candidates": asia_counts,
-        "tested": len(candidates), "delay_ok": len(ok), "selected": len(picked),
+        "tested": len(candidates), "delay_ok": purity_stats.get("checked", len(ok)),
+        "purity": purity_stats,
+        "selected": len(picked),
         "selected_by_region": {r: sum(1 for c in picked if c["region"] == r) for r in REGIONS},
         "nodes": [{"name": None, "region": c["region"], "type": c["proxy"]["type"],
-                   "delay_ms": c["score"], "source": c["source"]} for c in picked],
+                   "delay_ms": c["score"], "source": c["source"],
+                   "purity": c.get("purity"), "exit_ip": c.get("exit_ip"),
+                   "exit_country": c.get("exit_country"), "isp": c.get("isp"),
+                   "hosting": c.get("hosting"), "is_proxy": c.get("is_proxy"),
+                   "mobile": c.get("mobile")} for c in picked],
     }
     if len(picked) < 20:
         with open(os.path.join(ROOT, "report.json"), "w") as f:

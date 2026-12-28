@@ -63,11 +63,14 @@ jobs:
           m = re.search(r'client_id\s*=\s*"([^"]+)"', open("wgcf-account.toml").read())
           if m:
               env["WARP_RESERVED"] = ",".join(str(b) for b in base64.b64decode(m.group(1))[:3])
-          with open(os.environ["GITHUB_ENV"], "a") as f:
+          import shlex
+          with open("warp-env.sh", "w") as f:
               for k, v in env.items():
                   print(f"::add-mask::{v}")
-                  f.write(f"{k}={v}\n")
+                  f.write(f"export {k}={shlex.quote(v)}\n")
           PY
+          . ./warp-env.sh
+          rm -f warp-env.sh
           python3 scripts/warp_scan.py
           cat warp-report.json
 

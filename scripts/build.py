@@ -202,8 +202,8 @@ def assemble_public(picked):
         c["final_name"] = name
     cfg = {
         "mixed-port": 7890, "allow-lan": False, "mode": "rule", "log-level": "info", "ipv6": False,
-        "geodata-mode": True, "geo-auto-update": True, "geo-update-interval": 24,
-        "geox-url": {"geoip": "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.metadb",
+        "geodata-mode": False, "geo-auto-update": True, "geo-update-interval": 24,
+        "geox-url": {"geoip": "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.dat",
                      "geosite": "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat",
                      "mmdb": "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/country.mmdb"},
         "dns": {"enable": True, "ipv6": False, "enhanced-mode": "fake-ip",

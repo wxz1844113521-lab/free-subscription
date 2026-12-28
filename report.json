@@ -1,0 +1,318 @@
+{
+ "generated_at": "2026-12-28T14:34:52.724622+00:00",
+ "test_url": "https://cp.cloudflare.com/generate_204",
+ "sources": {
+  "passionsu": {
+   "proxies": 546
+  },
+  "yy1588133": {
+   "proxies": 854
+  },
+  "lemonnova-asia": {
+   "proxies": 22
+  },
+  "lemonnova-auto": {
+   "proxies": 77
+  },
+  "ermaozi": {
+   "proxies": 528
+  }
+ },
+ "asia_candidates": {
+  "JP": 46,
+  "KR": 15,
+  "HK": 25,
+  "SG": 106
+ },
+ "tested": 192,
+ "delay_ok": 90,
+ "selected": 40,
+ "selected_by_region": {
+  "JP": 14,
+  "KR": 5,
+  "HK": 9,
+  "SG": 12
+ },
+ "nodes": [
+  {
+   "name": "🇭🇰 HK-01 vmess",
+   "region": "HK",
+   "type": "vmess",
+   "delay_ms": 317,
+   "source": "ermaozi"
+  },
+  {
+   "name": "🇭🇰 HK-02 vmess",
+   "region": "HK",
+   "type": "vmess",
+   "delay_ms": 317,
+   "source": "ermaozi"
+  },
+  {
+   "name": "🇯🇵 JP-01 ss",
+   "region": "JP",
+   "type": "ss",
+   "delay_ms": 352,
+   "source": "yy1588133"
+  },
+  {
+   "name": "🇯🇵 JP-02 ss",
+   "region": "JP",
+   "type": "ss",
+   "delay_ms": 363,
+   "source": "passionsu"
+  },
+  {
+   "name": "🇰🇷 KR-01 ss",
+   "region": "KR",
+   "type": "ss",
+   "delay_ms": 472,
+   "source": "yy1588133"
+  },
+  {
+   "name": "🇭🇰 HK-03 ss",
+   "region": "HK",
+   "type": "ss",
+   "delay_ms": 490,
+   "source": "passionsu"
+  },
+  {
+   "name": "🇰🇷 KR-02 trojan",
+   "region": "KR",
+   "type": "trojan",
+   "delay_ms": 502,
+   "source": "passionsu"
+  },
+  {
+   "name": "🇯🇵 JP-03 vless",
+   "region": "JP",
+   "type": "vless",
+   "delay_ms": 506,
+   "source": "passionsu"
+  },
+  {
+   "name": "🇭🇰 HK-04 vless",
+   "region": "HK",
+   "type": "vless",
+   "delay_ms": 514,
+   "source": "ermaozi"
+  },
+  {
+   "name": "🇸🇬 SG-01 ss",
+   "region": "SG",
+   "type": "ss",
+   "delay_ms": 555,
+   "source": "ermaozi"
+  },
+  {
+   "name": "🇯🇵 JP-04 http",
+   "region": "JP",
+   "type": "http",
+   "delay_ms": 559,
+   "source": "passionsu"
+  },
+  {
+   "name": "🇸🇬 SG-02 ss",
+   "region": "SG",
+   "type": "ss",
+   "delay_ms": 565,
+   "source": "passionsu"
+  },
+  {
+   "name": "🇸🇬 SG-03 ss",
+   "region": "SG",
+   "type": "ss",
+   "delay_ms": 566,
+   "source": "passionsu"
+  },
+  {
+   "name": "🇸🇬 SG-04 ss",
+   "region": "SG",
+   "type": "ss",
+   "delay_ms": 575,
+   "source": "passionsu"
+  },
+  {
+   "name": "🇸🇬 SG-05 ss",
+   "region": "SG",
+   "type": "ss",
+   "delay_ms": 578,
+   "source": "passionsu"
+  },
+  {
+   "name": "🇸🇬 SG-06 ss",
+   "region": "SG",
+   "type": "ss",
+   "delay_ms": 579,
+   "source": "passionsu"
+  },
+  {
+   "name": "🇯🇵 JP-05 http",
+   "region": "JP",
+   "type": "http",
+   "delay_ms": 620,
+   "source": "passionsu"
+  },
+  {
+   "name": "🇭🇰 HK-05 vless",
+   "region": "HK",
+   "type": "vless",
+   "delay_ms": 658,
+   "source": "passionsu"
+  },
+  {
+   "name": "🇰🇷 KR-03 socks5",
+   "region": "KR",
+   "type": "socks5",
+   "delay_ms": 669,
+   "source": "passionsu"
+  },
+  {
+   "name": "🇭🇰 HK-06 vless",
+   "region": "HK",
+   "type": "vless",
+   "delay_ms": 679,
+   "source": "ermaozi"
+  },
+  {
+   "name": "🇭🇰 HK-07 vless",
+   "region": "HK",
+   "type": "vless",
+   "delay_ms": 692,
+   "source": "lemonnova-asia"
+  },
+  {
+   "name": "🇸🇬 SG-07 vless",
+   "region": "SG",
+   "type": "vless",
+   "delay_ms": 727,
+   "source": "passionsu"
+  },
+  {
+   "name": "🇯🇵 JP-06 http",
+   "region": "JP",
+   "type": "http",
+   "delay_ms": 736,
+   "source": "passionsu"
+  },
+  {
+   "name": "🇯🇵 JP-07 socks5",
+   "region": "JP",
+   "type": "socks5",
+   "delay_ms": 741,
+   "source": "passionsu"
+  },
+  {
+   "name": "🇯🇵 JP-08 socks5",
+   "region": "JP",
+   "type": "socks5",
+   "delay_ms": 745,
+   "source": "passionsu"
+  },
+  {
+   "name": "🇸🇬 SG-08 vmess",
+   "region": "SG",
+   "type": "vmess",
+   "delay_ms": 751,
+   "source": "passionsu"
+  },
+  {
+   "name": "🇸🇬 SG-09 vless",
+   "region": "SG",
+   "type": "vless",
+   "delay_ms": 757,
+   "source": "passionsu"
+  },
+  {
+   "name": "🇰🇷 KR-04 vless",
+   "region": "KR",
+   "type": "vless",
+   "delay_ms": 764,
+   "source": "lemonnova-auto"
+  },
+  {
+   "name": "🇯🇵 JP-09 http",
+   "region": "JP",
+   "type": "http",
+   "delay_ms": 770,
+   "source": "yy1588133"
+  },
+  {
+   "name": "🇯🇵 JP-10 http",
+   "region": "JP",
+   "type": "http",
+   "delay_ms": 808,
+   "source": "passionsu"
+  },
+  {
+   "name": "🇰🇷 KR-05 vless",
+   "region": "KR",
+   "type": "vless",
+   "delay_ms": 822,
+   "source": "ermaozi"
+  },
+  {
+   "name": "🇯🇵 JP-11 http",
+   "region": "JP",
+   "type": "http",
+   "delay_ms": 833,
+   "source": "passionsu"
+  },
+  {
+   "name": "🇭🇰 HK-08 socks5",
+   "region": "HK",
+   "type": "socks5",
+   "delay_ms": 860,
+   "source": "yy1588133"
+  },
+  {
+   "name": "🇸🇬 SG-10 http",
+   "region": "SG",
+   "type": "http",
+   "delay_ms": 899,
+   "source": "lemonnova-asia"
+  },
+  {
+   "name": "🇸🇬 SG-11 http",
+   "region": "SG",
+   "type": "http",
+   "delay_ms": 900,
+   "source": "ermaozi"
+  },
+  {
+   "name": "🇸🇬 SG-12 http",
+   "region": "SG",
+   "type": "http",
+   "delay_ms": 912,
+   "source": "passionsu"
+  },
+  {
+   "name": "🇯🇵 JP-12 vless",
+   "region": "JP",
+   "type": "vless",
+   "delay_ms": 913,
+   "source": "yy1588133"
+  },
+  {
+   "name": "🇭🇰 HK-09 vmess",
+   "region": "HK",
+   "type": "vmess",
+   "delay_ms": 937,
+   "source": "ermaozi"
+  },
+  {
+   "name": "🇯🇵 JP-13 ss",
+   "region": "JP",
+   "type": "ss",
+   "delay_ms": 964,
+   "source": "yy1588133"
+  },
+  {
+   "name": "🇯🇵 JP-14 ss",
+   "region": "JP",
+   "type": "ss",
+   "delay_ms": 1184,
+   "source": "yy1588133"
+  }
+ ]
+}

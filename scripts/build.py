@@ -286,7 +286,8 @@ def purity_test(ok):
 def fraud_one(c):
     """proxycheck.io fraud/risk check on the exit IP (direct from runner,
     not through the node). Adjusts purity: Hosting/VPN/Proxy/TOR type
-    -35/-25 if ip-api missed it; risk >=75 -50, >=50 -35, >=25 -20, >=10 -10.
+    -20/-15 if ip-api missed it; risk >=75 -40, >=50 -25, >=25 -12, >=10 -5.
+    Fraud stage mainly demotes inflated scores; keep threshold is 40.
     Query failure caps purity at 84 (cannot enter the high-purity group)."""
     ip = c.get("exit_ip")
     if not ip or c.get("purity") is None:
@@ -303,16 +304,16 @@ def fraud_one(c):
     score = c["purity"]
     ftype = str(d.get("type") or "")
     if ftype.lower() == "hosting" and not c.get("hosting"):
-        score -= 35
+        score -= 20
     if (ftype.lower() in ("vpn", "proxy", "tor") or d.get("proxy") == "yes") \
             and not c.get("is_proxy"):
-        score -= 25
+        score -= 15
     risk = d.get("risk")
     if isinstance(risk, (int, float)):
-        if risk >= 75: score -= 50
-        elif risk >= 50: score -= 35
-        elif risk >= 25: score -= 20
-        elif risk >= 10: score -= 10
+        if risk >= 75: score -= 40
+        elif risk >= 50: score -= 25
+        elif risk >= 25: score -= 12
+        elif risk >= 10: score -= 5
     return {**c, "purity": max(0, min(100, score)),
             "fraud_risk": risk, "fraud_type": ftype or None,
             "fraud_proxy": d.get("proxy")}
@@ -327,7 +328,7 @@ def fraud_test(ok, limit=70):
         checked = list(ex.map(fraud_one, check))
     rest = [{**c, "purity": min(c["purity"], 84)} for c in rest]
     unverified = [c for c in ok if c.get("purity") is None]
-    kept = [c for c in checked + rest if c["purity"] >= 50]
+    kept = [c for c in checked + rest if c["purity"] >= 40]
     print(f"fraud checked={len(checked)} kept={len(kept)}")
     return kept + unverified
 

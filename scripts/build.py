@@ -207,10 +207,19 @@ def start_mihomo_listeners(candidates):
             time.sleep(0.5)
     proc.terminate(); raise RuntimeError("mihomo listeners did not start")
 
+PROXY_VENDORS = ["datacamp", "ipxo", "clouvider", "m247", "packethub",
+    "proxyrack", "oxylabs", "bright data", "smartproxy", "soax", "netnut",
+    "iproyal", "webshare", "geonode", "asocks", "proxyscrape", "kookeey",
+    "lunaproxy", "bunny communications", "nordvpn", "expressvpn", "surfshark",
+    "mullvad", "proton vpn", "windscribe", "torguard", "ipvanish", "vypr",
+    "tunnelbear", "hotspot shield", "purevpn", "cyberghost", "astrill",
+    "private internet access", "hide.me", "zenmate", "ivacy", "fastestvpn"]
+
 def purity_one(c):
     """Exit-IP purity via ip-api through the node itself.
     Score: 100 base; datacenter/hosting -35, known proxy -25,
-    exit country != claimed region -40, mobile +10 (cap 100).
+    exit country != claimed region -40, mobile +10 (cap 100),
+    known proxy-vendor org/ISP (Datacamp, Ipxo, ...) -40.
     Query failure -> score None (unverified, deprioritised)."""
     url = ("http://ip-api.com/json/?fields=status,countryCode,isp,org,as,"
            "proxy,hosting,mobile,query")
@@ -227,7 +236,11 @@ def purity_one(c):
     if d.get("proxy"): score -= 25
     if d.get("countryCode") != c["region"]: score -= 40
     if d.get("mobile"): score = min(100, score + 10)
-    return {**c, "purity": score, "exit_ip": d.get("query"),
+    org_text = " ".join(str(d.get(k) or "") for k in ("isp", "org", "as")).lower()
+    vendor = next((v for v in PROXY_VENDORS if v in org_text), None)
+    if vendor: score -= 40
+    return {**c, "purity": max(0, score), "proxy_vendor": vendor,
+            "exit_ip": d.get("query"),
             "exit_country": d.get("countryCode"), "isp": d.get("isp"),
             "org": d.get("org"), "as": d.get("as"),
             "hosting": bool(d.get("hosting")), "is_proxy": bool(d.get("proxy")),
@@ -269,6 +282,54 @@ def purity_test(ok):
     print(f"purity {stats}")
     # unverified only as backfill if too few verified-clean nodes
     return (kept if len(kept) >= 20 else kept + unverified), stats
+
+def fraud_one(c):
+    """proxycheck.io fraud/risk check on the exit IP (direct from runner,
+    not through the node). Adjusts purity: Hosting/VPN/Proxy/TOR type
+    -35/-25 if ip-api missed it; risk >=75 -50, >=50 -35, >=25 -20, >=10 -10.
+    Query failure caps purity at 84 (cannot enter the high-purity group)."""
+    ip = c.get("exit_ip")
+    if not ip or c.get("purity") is None:
+        return c
+    try:
+        r = requests.get(f"https://proxycheck.io/v2/{ip}",
+                         params={"vpn": 1, "asn": 1, "risk": 1}, timeout=15)
+        d = r.json().get(ip) or {}
+        if not d:
+            raise ValueError("empty")
+    except Exception as e:
+        return {**c, "purity": min(c["purity"], 84),
+                "fraud_error": str(e)[:120]}
+    score = c["purity"]
+    ftype = str(d.get("type") or "")
+    if ftype.lower() == "hosting" and not c.get("hosting"):
+        score -= 35
+    if (ftype.lower() in ("vpn", "proxy", "tor") or d.get("proxy") == "yes") \
+            and not c.get("is_proxy"):
+        score -= 25
+    risk = d.get("risk")
+    if isinstance(risk, (int, float)):
+        if risk >= 75: score -= 50
+        elif risk >= 50: score -= 35
+        elif risk >= 25: score -= 20
+        elif risk >= 10: score -= 10
+    return {**c, "purity": max(0, min(100, score)),
+            "fraud_risk": risk, "fraud_type": ftype or None,
+            "fraud_proxy": d.get("proxy")}
+
+def fraud_test(ok, limit=70):
+    """Fraud-check the most promising exits (free tier is rate-limited);
+    the rest keep their ip-api score capped at 84."""
+    ranked = sorted([c for c in ok if c.get("purity") is not None],
+                    key=lambda x: (-x["purity"], x["score"]))
+    check, rest = ranked[:limit], ranked[limit:]
+    with concurrent.futures.ThreadPoolExecutor(8) as ex:
+        checked = list(ex.map(fraud_one, check))
+    rest = [{**c, "purity": min(c["purity"], 84)} for c in rest]
+    unverified = [c for c in ok if c.get("purity") is None]
+    kept = [c for c in checked + rest if c["purity"] >= 50]
+    print(f"fraud checked={len(checked)} kept={len(kept)}")
+    return kept + unverified
 
 def pick_final(ok, target=40):
     by_region = {r: sorted([c for c in ok if c["region"] == r], key=lambda x: x["score"]) for r in REGIONS}
@@ -339,6 +400,8 @@ def main():
         try: os.remove(os.path.join(ROOT, "test-config.yaml"))
         except OSError: pass
     ok, purity_stats = purity_test(ok) if ok else (ok, {})
+    if ok:
+        ok = fraud_test(ok)
     picked = pick_final(ok, 40)
     print(f"delay-ok={len(ok)} picked={len(picked)}")
     report = {
@@ -353,7 +416,10 @@ def main():
                    "purity": c.get("purity"), "exit_ip": c.get("exit_ip"),
                    "exit_country": c.get("exit_country"), "isp": c.get("isp"),
                    "hosting": c.get("hosting"), "is_proxy": c.get("is_proxy"),
-                   "mobile": c.get("mobile")} for c in picked],
+                   "mobile": c.get("mobile"),
+                   "proxy_vendor": c.get("proxy_vendor"),
+                   "fraud_risk": c.get("fraud_risk"),
+                   "fraud_type": c.get("fraud_type")} for c in picked],
     }
     if len(picked) < 20:
         with open(os.path.join(ROOT, "report.json"), "w") as f:

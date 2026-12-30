@@ -23,16 +23,6 @@ dns:
   - https://dns.google/dns-query
   - https://cloudflare-dns.com/dns-query
 proxies:
-- port: 825
-  server: 86.110.41.28
-  type: vless
-  uuid: d8b42cd5-b149-4356-9e61-111111111111
-  name: 🇸🇬 SG-01 纯净60 vless
-- port: 837
-  server: 86.110.41.28
-  type: vless
-  uuid: d8b42cd5-b149-4356-9e61-444444444444
-  name: 🇸🇬 SG-02 纯净60 vless
 - obfs: salamander
   obfs-password: sk5qeik477no18ep
   password: vhujj2s8lhdqi0i5
@@ -42,38 +32,29 @@ proxies:
   sni: ''
   type: hysteria2
   x-toolall-mihomo: true
-  name: 🇸🇬 SG-03 纯净65 hysteria2
-- server: 43.130.226.85
-  port: 443
-  type: ss
-  cipher: aes-256-gcm
-  password: Asd1234567@
-  udp: true
-  name: 🇯🇵 JP-01 纯净53 ss
-- network: ws
-  port: 52923
-  server: 140.245.91.236
-  type: vless
-  uuid: f6c628d0-209d-48cd-bf99-627e96138b8e
-  ws-opts:
-    headers:
-      host: 140.245.91.236:52923
-    path: /
-  name: 🇯🇵 JP-02 纯净53 vless
-- server: 132.145.119.56
-  port: 21467
-  type: vless
-  uuid: 551bfb4b-7658-4126-a79b-4da0e11e9c92
+  name: 🇸🇬 SG-01 纯净65 hysteria2
+- server: 8.211.163.140
+  port: 80
+  type: vmess
+  uuid: f0d3987f-84f5-417d-95ad-2a2f3df2a00c
+  alterId: 0
+  cipher: auto
   tls: false
-  servername: 132.145.119.56
-  client-fingerprint: chrome
+  alpn:
+  - ''
+  skip-cert-verify: true
   network: ws
   ws-opts:
-    path: /
+    path: /spn.html
     headers:
-      Host: 132.145.119.56
+      Host: realname.chinatelecomhk.com
   udp: true
-  name: 🇯🇵 JP-03 纯净53 vless
+  name: 🇯🇵 JP-01 纯净53 vmess
+- port: 837
+  server: 86.110.41.28
+  type: vless
+  uuid: d8b42cd5-b149-4356-9e61-444444444444
+  name: 🇸🇬 SG-02 纯净60 vless
 - password: XRFfRVHwDS9knO5G
   port: 8446
   server: 178.157.60.192
@@ -81,7 +62,12 @@ proxies:
   sni: www.microsoft.com
   tls: true
   type: trojan
-  name: 🇯🇵 JP-04 纯净43 trojan
+  name: 🇯🇵 JP-02 纯净43 trojan
+- port: 825
+  server: 86.110.41.28
+  type: vless
+  uuid: d8b42cd5-b149-4356-9e61-111111111111
+  name: 🇸🇬 SG-03 纯净60 vless
 - cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   port: 19999
@@ -91,142 +77,143 @@ proxies:
 - cipher: aes-256-gcm
   password: '123456'
   port: 5555
-  server: 8.209.221.90
+  server: 8.216.14.94
   type: ss
-  name: 🇯🇵 JP-05 纯净53 ss
-- type: vmess
-  server: 47.86.198.75
-  port: 80
-  uuid: f0d3987f-84f5-417d-95ad-2a2f3df2a00c
-  alterId: 0
-  cipher: auto
-  network: ws
-  ws-opts:
-    path: /spn.html
-    headers:
-      Host: realname.chinatelecomhk.com
-  name: 🇭🇰 HK-01 纯净53 vmess
-- cipher: aes-256-gcm
-  password: '123456'
-  port: 5555
-  server: 8.216.15.30
-  type: ss
-  name: 🇯🇵 JP-06 纯净53 ss
-- network: ws
-  port: 20499
-  server: 129.150.32.12
-  tls: false
-  type: vless
-  uuid: 6e1af121-e1a6-4970-8c03-541c89b02d95
-  ws-opts:
-    headers:
-      Host: 129.150.32.12
-    path: /
-  name: 🇸🇬 SG-05 纯净53 vless
-- cipher: aes-256-gcm
-  password: '123456'
-  port: 5555
-  server: 47.74.18.249
-  type: ss
-  name: 🇯🇵 JP-07 纯净53 ss
-- network: ws
-  port: 45119
-  server: 138.2.102.168
-  tls: false
-  type: vless
-  uuid: 61d839a8-2bc8-4739-a737-585d8fa38350
-  ws-opts:
-    headers:
-      Host: 138.2.102.168
-    path: /
-  name: 🇸🇬 SG-06 纯净53 vless
-- type: vless
-  server: 46.250.231.137
+  name: 🇯🇵 JP-03 纯净53 ss
+- type: http
+  server: fan.587475.xyz
   port: 443
-  uuid: 34e9c1d1-46ff-4561-bb56-4eafa8d3f195
-  flow: xtls-rprx-vision
   tls: true
-  servername: www.ubuntu.com
+  sni: fan.587475.xyz
   skip-cert-verify: true
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: nR5wnQRneBv-NV-NlHhbpbHFdn6JMMQvRXHJLoHk0DE
-    short-id: d073dd2e8fded097
-  name: 🇸🇬 SG-07 纯净68 vless
+  name: 🇯🇵 JP-04 纯净45 http
 - port: 443
   server: 18.182.134.122
   skip-cert-verify: true
   tls: true
   type: http
-  name: 🇯🇵 JP-08 纯净53 http
-- port: 443
-  server: fan.571589.xyz
+  name: 🇯🇵 JP-05 纯净53 http
+- type: socks5
+  server: 183.106.215.208
+  port: 1080
+  name: 🇰🇷 KR-01 纯净75 socks5
+- cipher: chacha20-ietf-poly1305
+  password: lengyue!
+  port: 8313
+  server: vpn.ruby-chatgpt.cn
+  type: ss
+  udp: true
+  x-toolall-mihomo: true
+  name: 🇭🇰 HK-01 纯净53 ss
+- type: vless
+  server: 138.2.102.168
+  port: 45119
+  uuid: 61d839a8-2bc8-4739-a737-585d8fa38350
+  encryption: none
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 138.2.102.168
+  name: 🇸🇬 SG-05 纯净53 vless
+- type: http
+  server: jpgmo101-cdn-route.couldflare-cdn.com
+  port: 443
+  username: mrwdfNTD8M79LCukCieldrqZWqs=
+  password: exaxgqkKkd0TAMrCxeonWg==
+  tls: true
+  sni: jpgmo101-cdn-route.couldflare-cdn.com
+  skip-cert-verify: true
+  name: ⭐🇯🇵 JP-06 纯净100 http
+- password: 'null'
+  port: 443
+  server: fan.240104.xyz
+  skip-cert-verify: true
   tls: true
   type: http
-  name: 🇯🇵 JP-09 纯净80 http
+  username: 'null'
+  name: 🇭🇰 HK-02 纯净75 http
+- password: '6666'
+  port: 6666
+  server: 8.210.157.145
+  type: socks5
+  username: '6666'
+  name: 🇭🇰 HK-03 纯净53 socks5
 - port: 443
   server: 185.250.38.135
   skip-cert-verify: true
   tls: true
   type: http
-  name: 🇸🇬 SG-08 纯净53 http
+  udp: true
+  name: 🇸🇬 SG-06 纯净53 http
 - port: 443
-  server: 154.26.138.157
+  server: 154.26.138.241
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
-  name: 🇸🇬 SG-09 纯净53 http
-- port: 443
-  server: 154.26.138.246
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  name: 🇸🇬 SG-10 纯净53 http
-- port: 443
-  server: 154.26.139.7
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  name: 🇸🇬 SG-11 纯净53 http
-- server: 154.26.138.241
-  port: 443
-  type: http
-  tls: true
-  skip-cert-verify: true
-  name: 🇸🇬 SG-12 纯净53 http
-- port: 443
-  server: 154.26.138.186
-  skip-cert-verify: true
-  tls: true
-  type: http
-  name: 🇸🇬 SG-13 纯净53 http
-- port: 443
-  server: 194.233.73.140
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  x-toolall-mihomo: true
-  name: 🇸🇬 SG-14 纯净53 http
-- password: exaxgqkKkd0TAMrCxeonWg==
-  port: 443
-  server: jpgmo102-cdn-route.couldflare-cdn.com
-  sni: jpgmo102-cdn-route.couldflare-cdn.com
-  tls: true
-  type: http
-  username: mrwdfNTD8M79LCukCieldrqZWqs=
-  name: ⭐🇯🇵 JP-10 纯净100 http
+  name: 🇸🇬 SG-07 纯净53 http
 - port: 443
   server: 185.250.38.137
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
+  name: 🇸🇬 SG-08 纯净53 http
+- port: 443
+  server: 154.26.139.7
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
   x-toolall-mihomo: true
-  name: 🇸🇬 SG-15 纯净53 http
+  name: 🇸🇬 SG-09 纯净53 http
+- port: 443
+  server: 154.26.138.229
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 🇸🇬 SG-10 纯净53 http
+- port: 443
+  server: 154.26.138.248
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 🇸🇬 SG-11 纯净53 http
+- port: 443
+  server: 154.26.138.216
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 🇸🇬 SG-12 纯净53 http
+- port: 443
+  server: 154.26.138.240
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  name: 🇸🇬 SG-13 纯净53 http
+- port: 443
+  server: 194.233.73.140
+  skip-cert-verify: true
+  tls: true
+  type: http
+  name: 🇸🇬 SG-14 纯净53 http
+- type: socks5
+  server: 8.210.222.7
+  port: 6666
+  username: '6666'
+  password: '6666'
+  name: 🇭🇰 HK-04 纯净53 socks5
+- password: admin
+  port: 8899
+  server: 47.242.19.215
+  type: socks5
+  username: admin
+  name: 🇭🇰 HK-05 纯净53 socks5
 - network: ws
   port: 443
   server: 104.19.0.1
@@ -238,25 +225,12 @@ proxies:
     headers:
       Host: orc.a56.me
     path: /cdnws
-  name: 🇸🇬 SG-16 纯净53 vless
-- alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  port: 17490
-  server: onhit.shalanax.com
-  servername: www.microsoft.com
-  skip-cert-verify: true
-  tls: true
-  type: vless
-  uuid: 51d16b84-aa13-4150-9763-b2f517b4d776
-  x-toolall-mihomo: true
-  name: 🇸🇬 SG-17 纯净53 vless
+  name: 🇸🇬 SG-15 纯净53 vless
 proxy-groups:
 - name: ⭐高纯净优选
   type: url-test
   proxies:
-  - ⭐🇯🇵 JP-10 纯净100 http
+  - ⭐🇯🇵 JP-06 纯净100 http
   url: https://cp.cloudflare.com/generate_204
   interval: 300
   tolerance: 50
@@ -264,23 +238,23 @@ proxy-groups:
 - name: 自动优选
   type: url-test
   proxies:
-  - 🇸🇬 SG-01 纯净60 vless
+  - 🇸🇬 SG-01 纯净65 hysteria2
+  - 🇯🇵 JP-01 纯净53 vmess
   - 🇸🇬 SG-02 纯净60 vless
-  - 🇸🇬 SG-03 纯净65 hysteria2
-  - 🇯🇵 JP-01 纯净53 ss
-  - 🇯🇵 JP-02 纯净53 vless
-  - 🇯🇵 JP-03 纯净53 vless
-  - 🇯🇵 JP-04 纯净43 trojan
+  - 🇯🇵 JP-02 纯净43 trojan
+  - 🇸🇬 SG-03 纯净60 vless
   - 🇸🇬 SG-04 纯净68 ss
-  - 🇯🇵 JP-05 纯净53 ss
-  - 🇭🇰 HK-01 纯净53 vmess
-  - 🇯🇵 JP-06 纯净53 ss
+  - 🇯🇵 JP-03 纯净53 ss
+  - 🇯🇵 JP-04 纯净45 http
+  - 🇯🇵 JP-05 纯净53 http
+  - 🇰🇷 KR-01 纯净75 socks5
+  - 🇭🇰 HK-01 纯净53 ss
   - 🇸🇬 SG-05 纯净53 vless
-  - 🇯🇵 JP-07 纯净53 ss
-  - 🇸🇬 SG-06 纯净53 vless
-  - 🇸🇬 SG-07 纯净68 vless
-  - 🇯🇵 JP-08 纯净53 http
-  - 🇯🇵 JP-09 纯净80 http
+  - ⭐🇯🇵 JP-06 纯净100 http
+  - 🇭🇰 HK-02 纯净75 http
+  - 🇭🇰 HK-03 纯净53 socks5
+  - 🇸🇬 SG-06 纯净53 http
+  - 🇸🇬 SG-07 纯净53 http
   - 🇸🇬 SG-08 纯净53 http
   - 🇸🇬 SG-09 纯净53 http
   - 🇸🇬 SG-10 纯净53 http
@@ -288,10 +262,9 @@ proxy-groups:
   - 🇸🇬 SG-12 纯净53 http
   - 🇸🇬 SG-13 纯净53 http
   - 🇸🇬 SG-14 纯净53 http
-  - ⭐🇯🇵 JP-10 纯净100 http
-  - 🇸🇬 SG-15 纯净53 http
-  - 🇸🇬 SG-16 纯净53 vless
-  - 🇸🇬 SG-17 纯净53 vless
+  - 🇭🇰 HK-04 纯净53 socks5
+  - 🇭🇰 HK-05 纯净53 socks5
+  - 🇸🇬 SG-15 纯净53 vless
   url: https://cp.cloudflare.com/generate_204
   interval: 300
   tolerance: 50
@@ -299,16 +272,12 @@ proxy-groups:
 - name: 日本节点
   type: url-test
   proxies:
-  - 🇯🇵 JP-01 纯净53 ss
-  - 🇯🇵 JP-02 纯净53 vless
-  - 🇯🇵 JP-03 纯净53 vless
-  - 🇯🇵 JP-04 纯净43 trojan
-  - 🇯🇵 JP-05 纯净53 ss
-  - 🇯🇵 JP-06 纯净53 ss
-  - 🇯🇵 JP-07 纯净53 ss
-  - 🇯🇵 JP-08 纯净53 http
-  - 🇯🇵 JP-09 纯净80 http
-  - ⭐🇯🇵 JP-10 纯净100 http
+  - 🇯🇵 JP-01 纯净53 vmess
+  - 🇯🇵 JP-02 纯净43 trojan
+  - 🇯🇵 JP-03 纯净53 ss
+  - 🇯🇵 JP-04 纯净45 http
+  - 🇯🇵 JP-05 纯净53 http
+  - ⭐🇯🇵 JP-06 纯净100 http
   url: https://cp.cloudflare.com/generate_204
   interval: 300
   tolerance: 50

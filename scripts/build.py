@@ -17,8 +17,9 @@ REGIONS = {
     "KR": ["🇰🇷", "韩国", "韓國", "korea", "seoul", "kr-", "kr_", "[kr]"],
     "HK": ["🇭🇰", "香港", "hong kong", "hongkong", "hk-", "hk_", "[hk]"],
     "SG": ["🇸🇬", "新加坡", "singapore", "sg-", "sg_", "[sg]"],
+    "PH": ["🇵🇭", "菲律宾", "philippines", "manila", "ph-", "ph_", "[ph]"],
 }
-FLAGS = {"JP": "🇯🇵", "KR": "🇰🇷", "HK": "🇭🇰", "SG": "🇸🇬"}
+FLAGS = {"JP": "🇯🇵", "KR": "🇰🇷", "HK": "🇭🇰", "SG": "🇸🇬", "PH": "🇵🇭"}
 TEST_URL = "https://cp.cloudflare.com/generate_204"
 CONTROLLER = "http://127.0.0.1:19090"
 
@@ -113,7 +114,7 @@ def select_candidates(pool):
         region = region_by_name(c["orig_name"]) or (geo(ip) if ip else None)
         if region in REGIONS:
             asia.append({**c, "region": region, "server_ip": ip})
-    caps = {"JP": 120, "SG": 120, "HK": 80, "KR": 80}
+    caps = {"JP": 120, "SG": 120, "HK": 80, "KR": 80, "PH": 80}
     selected = []
     for r, cap in caps.items():
         lst = sorted([c for c in asia if c["region"] == r], key=lambda c: c["claimed_ms"])[:cap]
@@ -309,6 +310,12 @@ def fraud_one(c):
             and not c.get("is_proxy"):
         score -= 15
     risk = d.get("risk")
+    if isinstance(risk, (int, float)) and risk >= 75:
+        # hard veto: extreme fraud risk is discarded outright,
+        # no composite score can rescue it into an auto-select group
+        return {**c, "purity": -1, "fraud_risk": risk,
+                "fraud_type": ftype or None, "fraud_proxy": d.get("proxy"),
+                "fraud_veto": True}
     if isinstance(risk, (int, float)):
         if risk >= 75: score -= 40
         elif risk >= 50: score -= 25
@@ -340,7 +347,7 @@ def pick_final(ok, target=40):
         picked.append(c); used.add(c["test_name"])
     while len(picked) < target:
         progressed = False
-        for r in ("JP", "SG", "HK", "KR"):
+        for r in ("JP", "SG", "HK", "KR", "PH"):
             nxt = next((c for c in by_region[r] if c["test_name"] not in used), None)
             if nxt and len(picked) < target:
                 picked.append(nxt); used.add(nxt["test_name"]); progressed = True

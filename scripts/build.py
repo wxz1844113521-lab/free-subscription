@@ -169,7 +169,7 @@ def delay_test(candidates):
         return {**c, "delay": delay_once(c["test_name"])}
     with concurrent.futures.ThreadPoolExecutor(48) as ex:
         results = list(ex.map(one, candidates))
-    ok = sorted([r for r in results if r["delay"]], key=lambda x: x["delay"])[:140]
+    ok = sorted([r for r in results if r["delay"]], key=lambda x: x["delay"])[:220]
     # second round on the fastest, keep the better (less noisy) score
     def two(c):
         d2 = delay_once(c["test_name"])
@@ -328,7 +328,7 @@ def fraud_one(c):
             "fraud_risk": risk, "fraud_type": ftype or None,
             "fraud_proxy": d.get("proxy")}
 
-def fraud_test(ok, limit=70):
+def fraud_test(ok, limit=90):
     """Fraud-check the most promising exits (free tier is rate-limited);
     the rest keep their ip-api score capped at 84."""
     ranked = sorted([c for c in ok if c.get("purity") is not None],
@@ -345,8 +345,13 @@ def fraud_test(ok, limit=70):
 def pick_final(ok, target=40):
     by_region = {r: sorted([c for c in ok if c["region"] == r], key=lambda x: x["score"]) for r in REGIONS}
     picked, used = [], set()
+    # guarantee Philippines nodes survive picking (wang asked for PH)
+    for c in by_region.get("PH", [])[:5]:
+        picked.append(c); used.add(c["test_name"])
     # guarantee a usable Japan pool for WARP-JP dialer-proxy in the full config
     for c in by_region["JP"][:10]:
+        if c["test_name"] in used:
+            continue
         picked.append(c); used.add(c["test_name"])
     while len(picked) < target:
         progressed = False
@@ -432,7 +437,7 @@ def main():
                    "fraud_risk": c.get("fraud_risk"),
                    "fraud_type": c.get("fraud_type")} for c in picked],
     }
-    if len(picked) < 20:
+    if len(picked) < 15:
         with open(os.path.join(ROOT, "report.json"), "w") as f:
             json.dump(report, f, ensure_ascii=False, indent=1)
         print("too few working nodes; keeping previous subscription.yaml", file=sys.stderr)

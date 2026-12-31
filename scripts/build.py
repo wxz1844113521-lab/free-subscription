@@ -11,6 +11,9 @@ SOURCES = [
     ("lemonnova-asia", "https://raw.githubusercontent.com/lemonnova/free-clash-nodes/main/sub/asia.yaml"),
     ("lemonnova-auto", "https://raw.githubusercontent.com/lemonnova/free-clash-nodes/main/sub/auto.yaml"),
     ("ermaozi", "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"),
+    ("jiedianshouce", "https://jiedianshouce.com/free-nodes/latest.yaml"),
+    ("looomix", "https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/proxies.yaml"),
+    ("learnli", "https://raw.githubusercontent.com/learnLi/free-nodes/output/list.meta.cn.yml"),
 ]
 REGIONS = {
     "JP": ["🇯🇵", "日本", "japan", "tokyo", "osaka", "jp-", "jp_", "[jp]"],

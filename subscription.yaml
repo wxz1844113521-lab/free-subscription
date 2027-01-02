@@ -30,130 +30,141 @@ proxies:
   password: zfIzZ8ra2qDXGu9LthR1uA
   udp: true
   name: 🇯🇵 JP-01 纯净53 ss
-- cipher: aes-256-gcm
-  password: '123456'
-  port: 5555
-  server: 8.216.6.19
-  type: ss
-  name: 🇯🇵 JP-02 纯净53 ss
 - type: ss
   server: 8.216.18.139
   port: 5555
   cipher: aes-256-gcm
   password: '123456'
+  name: 🇯🇵 JP-02 纯净53 ss
+- type: ss
+  server: 8.216.8.135
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
   name: 🇯🇵 JP-03 纯净53 ss
-- type: ss
-  server: 47.245.42.226
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-  name: 🇯🇵 JP-04 纯净53 ss
-- type: ss
-  server: 47.74.27.11
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-  name: 🇯🇵 JP-05 纯净53 ss
-- type: ss
-  server: 47.74.41.139
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-  name: 🇯🇵 JP-06 纯净53 ss
-- type: ss
-  server: 158.247.197.93
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-  name: 🇰🇷 KR-01 纯净53 ss
-- type: ss
-  server: 141.164.37.134
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-  name: 🇰🇷 KR-02 纯净53 ss
-- type: ss
-  server: 141.164.54.56
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-  name: 🇰🇷 KR-03 纯净53 ss
-- type: ss
-  server: 158.247.233.85
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-  name: 🇰🇷 KR-04 纯净53 ss
-- type: ss
-  server: 155.117.215.9
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-  name: 🇸🇬 SG-01 纯净68 ss
-- cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 91.124.168.9
-  type: ss
-  name: 🇸🇬 SG-02 纯净68 ss
-- type: ss
-  server: 91.124.168.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-  name: 🇸🇬 SG-03 纯净68 ss
-- type: ss
-  server: 15.235.212.184
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-  name: 🇸🇬 SG-04 纯净53 ss
-- type: ss
-  server: sg.sth-outline.giize.com
-  port: 1081
-  cipher: chacha20-ietf-poly1305
-  password: Iar-9PcIO-SFJ4YmmZ1qaA
-  udp: true
-  name: 🇸🇬 SG-05 纯净53 ss
 - type: ss
   server: 47.245.32.129
   port: 5555
   cipher: aes-256-gcm
   password: '123456'
   udp: true
-  name: 🇯🇵 JP-07 纯净53 ss
-- type: vmess
-  server: 158.247.225.206
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
+  name: 🇯🇵 JP-04 纯净53 ss
+- type: ss
+  server: 158.247.233.85
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-  tls: true
-  servername: xmfhlpy.com
-  name: 🇰🇷 KR-05 纯净53 vmess
-- type: vless
-  server: 72.155.88.50
+  name: 🇰🇷 KR-01 纯净53 ss
+- type: ss
+  server: 141.164.54.56
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  name: 🇰🇷 KR-02 纯净53 ss
+- type: ss
+  server: 141.164.37.134
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  name: 🇰🇷 KR-03 纯净53 ss
+- type: ss
+  server: 158.247.197.93
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  name: 🇰🇷 KR-04 纯净53 ss
+- server: 54.150.156.5
   port: 443
-  uuid: 679ac476-f488-4491-983e-c916c0972bbc
-  flow: xtls-rprx-vision
+  type: vless
+  uuid: bcb0dae5-c1b5-4b81-b703-71ea3566ba9e
   tls: true
-  servername: gateway.icloud.com
-  client-fingerprint: chrome
+  flow: xtls-rprx-vision
   reality-opts:
-    public-key: s0MV-5CfLpqjx0-lGaYOuLZYoUDIX1RPsOfu2ieHuk4
-    short-id: b78b992ea8516674
-  name: 🇰🇷 KR-06 纯净53 vless
+    public-key: QMcP5Hzu_two9Hs4gfozn0uB-JugKQnEyrJ_iQD1GFU
+    short-id: e66de2a1721ef7a5
+  servername: www.microsoft.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  name: 🇯🇵 JP-05 纯净53 vless
+- cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 91.124.168.9
+  type: ss
+  name: 🇸🇬 SG-01 纯净68 ss
+- type: ss
+  server: 15.235.212.184
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  name: 🇸🇬 SG-02 纯净53 ss
+- type: ss
+  server: sg.sth-outline.giize.com
+  port: 1081
+  cipher: chacha20-ietf-poly1305
+  password: Iar-9PcIO-SFJ4YmmZ1qaA
+  udp: true
+  name: 🇸🇬 SG-03 纯净53 ss
+- type: ss
+  server: 91.124.168.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  name: 🇸🇬 SG-04 纯净68 ss
+- type: ss
+  server: 155.117.215.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  name: 🇸🇬 SG-05 纯净68 ss
+- server: 161.33.185.142
+  port: 8444
+  type: anytls
+  password: ac57971f6903eabaf989b22d1b149c50
+  udp: true
+  sni: www.bing.com
+  skip-cert-verify: true
+  name: 🇯🇵 JP-06 纯净53 anytls
+- type: ss
+  server: 47.74.18.249
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+  name: 🇯🇵 JP-07 纯净53 ss
+- alterId: 0
+  cipher: auto
+  network: tcp
+  port: 1270
+  server: 158.247.225.206
+  servername: xmfhlpy.com
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  name: 🇰🇷 KR-05 纯净53 vmess
+- type: ss
+  server: 47.245.42.226
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+  name: 🇯🇵 JP-08 纯净53 ss
+- type: ss
+  server: 47.245.54.15
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+  name: 🇯🇵 JP-09 纯净53 ss
 - type: vless
   server: 89.19.49.175
   port: 443
@@ -166,7 +177,29 @@ proxies:
   reality-opts:
     public-key: LXK0Tpr1hvjmn46-5LmXg3S_vcpmAZPmoi19jQK_7DE
     short-id: f0b83ca39040cf62
-  name: ⭐🇰🇷 KR-07 纯净100 vless
+  name: ⭐🇰🇷 KR-06 纯净100 vless
+- server: 45.130.166.125
+  port: 443
+  type: vless
+  uuid: bdae1bbb-5c2b-4d6d-8dd7-8604f1721ac0
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: QkiUzMgBRc-1sQj52CPbbyoyd0oPtRcVlBdp1ySF11Q
+    short-id: 318590c6befcd581
+  servername: www.ubuntu.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  name: 🇯🇵 JP-10 纯净53 vless
+- server: 168.110.45.7
+  port: 8444
+  type: anytls
+  password: d97d007d55ba3d5ce8184c626c036550
+  udp: true
+  sni: www.bing.com
+  skip-cert-verify: true
+  name: 🇯🇵 JP-11 纯净53 anytls
 - type: vmess
   server: 156.226.169.36
   port: 12753
@@ -181,17 +214,15 @@ proxies:
       Host: hk2.kkgezi.cloudns.be
   name: 🇭🇰 HK-01 纯净65 vmess
 - type: vless
-  server: 209.9.201.184
+  server: 42.3.2.65
   port: 443
-  uuid: 6fd67056-b936-4e7c-bf43-fc4b69c965d8
+  uuid: ea93064c-176c-11f0-885d-f23c91cfbbc9
   udp: true
-  flow: xtls-rprx-vision
   tls: true
-  servername: fastcdn.hoyoverse.com
-  client-fingerprint: ios
+  servername: download.windowsupdate.com
+  client-fingerprint: firefox
   reality-opts:
-    public-key: k3nlGRWkGBxBsj97xuUU2n50Z2tcSpwVwp343h-6f3A
-    short-id: e9d638b375f67e5b
+    public-key: c9DdggKaJGSH7FN3JgGbi9ZvsUqOGGpIr7BhzTWeTCo
   name: ⭐🇭🇰 HK-02 纯净100 vless
 - server: 16.106.48.199
   port: 2053
@@ -208,6 +239,19 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   name: 🇭🇰 HK-03 纯净68 vless
+- type: vless
+  server: 209.9.201.184
+  port: 443
+  uuid: 6fd67056-b936-4e7c-bf43-fc4b69c965d8
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: fastcdn.hoyoverse.com
+  client-fingerprint: ios
+  reality-opts:
+    public-key: k3nlGRWkGBxBsj97xuUU2n50Z2tcSpwVwp343h-6f3A
+    short-id: e9d638b375f67e5b
+  name: ⭐🇭🇰 HK-04 纯净100 vless
 - type: vmess
   server: 103.225.22.54
   port: 56780
@@ -220,32 +264,20 @@ proxies:
     path: /17e42a50-debe-461d-91ea-0fca3b99fb9f-vm
     headers:
       Host: www.bing.com
-  name: ⭐🇭🇰 HK-04 纯净100 vmess
-- server: 39.109.101.59
-  port: 8443
-  type: vless
-  uuid: 938463b7-7a71-4d2a-872b-9db71009f440
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: gHy2BRFzbZlrW8568goKqlCQ-YpsG64iJuGMP_wtVTg
-    short-id: b23efa60
-  servername: www.microsoft.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-  name: ⭐🇭🇰 HK-05 纯净100 vless
+  name: ⭐🇭🇰 HK-05 纯净100 vmess
 - type: vless
-  server: 13.214.104.187
-  port: 65473
-  uuid: 9982bbea-5cc8-42d2-ac8f-1815426ef3df
+  server: 85.155.149.171
+  port: 443
+  uuid: 9285b55d-ad50-4908-a1ad-9be28427c462
+  udp: true
   flow: xtls-rprx-vision
   tls: true
-  servername: aws.amazon.com
-  client-fingerprint: chrome
+  servername: www.ubuntu.com
+  client-fingerprint: firefox
   reality-opts:
-    public-key: fWVC_NR850JIr4nrCfYfvX3ctG4XvKy6ngJ2MPe8Hn0
-  name: 🇸🇬 SG-06 纯净53 vless
+    public-key: TA40HnnTC91oXccGREVMJzWD_eOUbD2ZNeCowk6oOh0
+    short-id: 131762b75bb6de0e
+  name: 🇭🇰 HK-06 纯净53 vless
 - type: vless
   server: 134.209.100.253
   port: 443
@@ -258,25 +290,18 @@ proxies:
   reality-opts:
     public-key: gy-cyFwu_qIvPE6KI4FM466KD2TOZgr9pTSmxT5JlXY
     short-id: 1a3ecc610f3960ad
-  name: 🇸🇬 SG-07 纯净53 vless
-- network: ws
-  port: 45119
+  name: 🇸🇬 SG-06 纯净53 vless
+- type: vless
   server: 138.2.102.168
-  tls: false
-  type: vless
+  port: 45119
   uuid: 61d839a8-2bc8-4739-a737-585d8fa38350
+  udp: true
+  network: ws
   ws-opts:
+    path: /
     headers:
       Host: 138.2.102.168
-    path: /
-  name: 🇸🇬 SG-08 纯净53 vless
-- type: ss
-  server: 47.245.54.15
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-  name: 🇯🇵 JP-08 纯净53 ss
+  name: 🇸🇬 SG-07 纯净53 vless
 - type: vless
   server: 163.128.98.245
   port: 443
@@ -285,12 +310,25 @@ proxies:
   flow: xtls-rprx-vision
   tls: true
   servername: www.apple.com
-  client-fingerprint: safari
-  alpn:
-  - networld_vpn-channel
+  client-fingerprint: chrome
   reality-opts:
     public-key: ttU-Vneu-8G5Msy0QXGSfzwRILjC-bdAKAzkqZQjZVM
     short-id: f85930b7b7fd1b57
+  name: ⭐🇸🇬 SG-08 纯净100 vless
+- type: vless
+  server: 163.128.98.104
+  port: 443
+  uuid: ea4aec36-df85-4369-b8f1-1d8da83ab1c7
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: www.apple.com
+  client-fingerprint: chrome
+  alpn:
+  - networld_vpn-channel@.networld_vpn-channel@.networld_vpn-channel@.networld_vpn-channel@.networld_vpn-channel@.networld_vpn-channel@.networld_vpn-
+  reality-opts:
+    public-key: fWP9KP0Wscz-lyLv3xq36KCSM6vdVtvG2zWu66wHZVs
+    short-id: 147ee475565ba91c
   name: ⭐🇸🇬 SG-09 纯净100 vless
 - type: vless
   server: 163.128.99.186
@@ -305,37 +343,48 @@ proxies:
     public-key: PoU5h5MDdFiwPAjLSl0CkT4IKS_-UzfiAajXTerGv00
     short-id: 52cec7b7cc6880ad
   name: ⭐🇸🇬 SG-10 纯净100 vless
-- type: vless
-  server: 163.128.98.104
+- server: 34.104.131.103
   port: 443
-  uuid: ea4aec36-df85-4369-b8f1-1d8da83ab1c7
-  udp: true
+  type: vless
+  uuid: a680d952-9401-455b-a1c6-a07ff5946b89
+  tls: true
   flow: xtls-rprx-vision
-  tls: true
-  servername: www.apple.com
+  reality-opts:
+    public-key: p8IZlEkguVR3nbhMaRapdPJG9iDVMAJEWjBiwgczu00
+    short-id: 52e306c2
+  servername: www.microsoft.com
   client-fingerprint: chrome
-  reality-opts:
-    public-key: fWP9KP0Wscz-lyLv3xq36KCSM6vdVtvG2zWu66wHZVs
-    short-id: 147ee475565ba91c
-  name: ⭐🇸🇬 SG-11 纯净100 vless
-- type: vless
-  server: 42.3.2.65
-  port: 443
-  uuid: ea93064c-176c-11f0-885d-f23c91cfbbc9
+  network: tcp
   udp: true
+  name: 🇯🇵 JP-12 纯净53 vless
+- server: 39.109.101.59
+  port: 8443
+  type: vless
+  uuid: 938463b7-7a71-4d2a-872b-9db71009f440
   tls: true
-  servername: download.windowsupdate.com
-  client-fingerprint: firefox
+  flow: xtls-rprx-vision
   reality-opts:
-    public-key: c9DdggKaJGSH7FN3JgGbi9ZvsUqOGGpIr7BhzTWeTCo
-  name: ⭐🇭🇰 HK-06 纯净100 vless
-- type: ss
-  server: 189.24.64.89
-  port: 2083
-  cipher: chacha20-ietf-poly1305
-  password: BlVvk95dnon/ucoERBhqow==
+    public-key: gHy2BRFzbZlrW8568goKqlCQ-YpsG64iJuGMP_wtVTg
+    short-id: b23efa60
+  servername: www.microsoft.com
+  client-fingerprint: chrome
+  network: tcp
   udp: true
-  name: 🇭🇰 HK-07 纯净68 ss
+  name: ⭐🇭🇰 HK-07 纯净100 vless
+- server: 153.76.249.188
+  port: 443
+  type: vless
+  uuid: 5dd77050-4f65-47be-90f8-2d64e69bc47f
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: rK0XMkfOhY0bmtRPMqlYFIdHNp_ykgTGKJak5yh3NCk
+    short-id: 9ac65dd266d4055d
+  servername: www.ubuntu.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  name: 🇸🇬 SG-11 纯净53 vless
 - type: vmess
   server: 156.245.232.239
   port: 35043
@@ -347,75 +396,32 @@ proxies:
   ws-opts:
     path: /
   name: 🇭🇰 HK-08 纯净75 vmess
-- type: vmess
-  server: ven.spread-dev.com
-  port: 8566
-  uuid: 213c7cab-7214-4dbd-bb39-3fc149c6787a
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: ven.spread-dev.com
-  network: ws
-  ws-opts:
-    path: /b27d73a/
-    headers:
-      Host: ven.spread-dev.com
-  name: 🇭🇰 HK-09 纯净53 vmess
-- type: vless
-  server: 43.203.180.119
+- server: nova28.cf.090227.xyz
   port: 443
-  uuid: 7e68e32f-8015-4f37-9082-70e8b0b58043
-  network: tcp
+  type: vless
+  uuid: 89bc4e42-fd8f-48f4-8e7d-d449f1e44f57
   tls: true
-  udp: true
-  flow: xtls-rprx-vision
-  servername: gw-shop-orca.openprompts.shop
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: DHOrfoin7TeRpnIoU3d6qT5Yrq3QPVFp49kApATA4iE
-    short-id: e04a526b0b09c765
-    support-x25519mlkem768: true
-  name: 🇰🇷 KR-08 纯净53 vless
-- type: vless
-  server: 104.17.70.206
-  port: 8443
-  uuid: bb92a111-892e-48a9-ab64-18e263edd643
-  udp: true
-  tls: true
-  servername: freenettunneling.sahanwickraramasinghe.tech
+  servername: tabs-monkey-lone-extract.trycloudflare.com
   client-fingerprint: chrome
   network: ws
   ws-opts:
-    path: /
+    path: /58606909191f2088
     headers:
-      Host: freenettunneling.sahanwickraramasinghe.tech
-  name: 🇸🇬 SG-12 纯净53 vless
-- type: vless
-  server: 85.155.149.171
-  port: 443
-  uuid: 9285b55d-ad50-4908-a1ad-9be28427c462
+      Host: tabs-monkey-lone-extract.trycloudflare.com
   udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.ubuntu.com
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: TA40HnnTC91oXccGREVMJzWD_eOUbD2ZNeCowk6oOh0
-    short-id: 131762b75bb6de0e
-  name: 🇭🇰 HK-10 纯净53 vless
+  name: 🇭🇰 HK-09 纯净65 vless
 proxy-groups:
 - name: ⭐高纯净优选
   type: url-test
   proxies:
-  - ⭐🇰🇷 KR-07 纯净100 vless
+  - ⭐🇰🇷 KR-06 纯净100 vless
   - ⭐🇭🇰 HK-02 纯净100 vless
-  - ⭐🇭🇰 HK-04 纯净100 vmess
-  - ⭐🇭🇰 HK-05 纯净100 vless
+  - ⭐🇭🇰 HK-04 纯净100 vless
+  - ⭐🇭🇰 HK-05 纯净100 vmess
+  - ⭐🇸🇬 SG-08 纯净100 vless
   - ⭐🇸🇬 SG-09 纯净100 vless
   - ⭐🇸🇬 SG-10 纯净100 vless
-  - ⭐🇸🇬 SG-11 纯净100 vless
-  - ⭐🇭🇰 HK-06 纯净100 vless
+  - ⭐🇭🇰 HK-07 纯净100 vless
   url: https://cp.cloudflare.com/generate_204
   interval: 300
   tolerance: 50
@@ -427,40 +433,40 @@ proxy-groups:
   - 🇯🇵 JP-02 纯净53 ss
   - 🇯🇵 JP-03 纯净53 ss
   - 🇯🇵 JP-04 纯净53 ss
-  - 🇯🇵 JP-05 纯净53 ss
-  - 🇯🇵 JP-06 纯净53 ss
   - 🇰🇷 KR-01 纯净53 ss
   - 🇰🇷 KR-02 纯净53 ss
   - 🇰🇷 KR-03 纯净53 ss
   - 🇰🇷 KR-04 纯净53 ss
+  - 🇯🇵 JP-05 纯净53 vless
   - 🇸🇬 SG-01 纯净68 ss
-  - 🇸🇬 SG-02 纯净68 ss
-  - 🇸🇬 SG-03 纯净68 ss
-  - 🇸🇬 SG-04 纯净53 ss
-  - 🇸🇬 SG-05 纯净53 ss
+  - 🇸🇬 SG-02 纯净53 ss
+  - 🇸🇬 SG-03 纯净53 ss
+  - 🇸🇬 SG-04 纯净68 ss
+  - 🇸🇬 SG-05 纯净68 ss
+  - 🇯🇵 JP-06 纯净53 anytls
   - 🇯🇵 JP-07 纯净53 ss
   - 🇰🇷 KR-05 纯净53 vmess
-  - 🇰🇷 KR-06 纯净53 vless
-  - ⭐🇰🇷 KR-07 纯净100 vless
+  - 🇯🇵 JP-08 纯净53 ss
+  - 🇯🇵 JP-09 纯净53 ss
+  - ⭐🇰🇷 KR-06 纯净100 vless
+  - 🇯🇵 JP-10 纯净53 vless
+  - 🇯🇵 JP-11 纯净53 anytls
   - 🇭🇰 HK-01 纯净65 vmess
   - ⭐🇭🇰 HK-02 纯净100 vless
   - 🇭🇰 HK-03 纯净68 vless
-  - ⭐🇭🇰 HK-04 纯净100 vmess
-  - ⭐🇭🇰 HK-05 纯净100 vless
+  - ⭐🇭🇰 HK-04 纯净100 vless
+  - ⭐🇭🇰 HK-05 纯净100 vmess
+  - 🇭🇰 HK-06 纯净53 vless
   - 🇸🇬 SG-06 纯净53 vless
   - 🇸🇬 SG-07 纯净53 vless
-  - 🇸🇬 SG-08 纯净53 vless
-  - 🇯🇵 JP-08 纯净53 ss
+  - ⭐🇸🇬 SG-08 纯净100 vless
   - ⭐🇸🇬 SG-09 纯净100 vless
   - ⭐🇸🇬 SG-10 纯净100 vless
-  - ⭐🇸🇬 SG-11 纯净100 vless
-  - ⭐🇭🇰 HK-06 纯净100 vless
-  - 🇭🇰 HK-07 纯净68 ss
+  - 🇯🇵 JP-12 纯净53 vless
+  - ⭐🇭🇰 HK-07 纯净100 vless
+  - 🇸🇬 SG-11 纯净53 vless
   - 🇭🇰 HK-08 纯净75 vmess
-  - 🇭🇰 HK-09 纯净53 vmess
-  - 🇰🇷 KR-08 纯净53 vless
-  - 🇸🇬 SG-12 纯净53 vless
-  - 🇭🇰 HK-10 纯净53 vless
+  - 🇭🇰 HK-09 纯净65 vless
   url: https://cp.cloudflare.com/generate_204
   interval: 300
   tolerance: 50
@@ -472,10 +478,14 @@ proxy-groups:
   - 🇯🇵 JP-02 纯净53 ss
   - 🇯🇵 JP-03 纯净53 ss
   - 🇯🇵 JP-04 纯净53 ss
-  - 🇯🇵 JP-05 纯净53 ss
-  - 🇯🇵 JP-06 纯净53 ss
+  - 🇯🇵 JP-05 纯净53 vless
+  - 🇯🇵 JP-06 纯净53 anytls
   - 🇯🇵 JP-07 纯净53 ss
   - 🇯🇵 JP-08 纯净53 ss
+  - 🇯🇵 JP-09 纯净53 ss
+  - 🇯🇵 JP-10 纯净53 vless
+  - 🇯🇵 JP-11 纯净53 anytls
+  - 🇯🇵 JP-12 纯净53 vless
   url: https://cp.cloudflare.com/generate_204
   interval: 300
   tolerance: 50
